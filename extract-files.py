@@ -90,6 +90,8 @@ blob_fixups: blob_fixups_user_type = {
     'vendor/bin/mnld': blob_fixup()
         .replace_needed('android.hardware.sensors-V2-ndk.so', 'android.hardware.sensors-V3-ndk.so')
         .replace_needed('libmnl.so', 'libmnl-mtk.so'),
+    'vendor/etc/gnss/agps_profiles_conf2.xml': blob_fixup()
+        .regex_replace(r'(aosp_pos_mode_enable|aosp_profile_enable|bind_nlp_setting_to_supl)="false"', r'\1="true"'),
     (
         'vendor/bin/hw/android.hardware.graphics.allocator-V2-service-mediatek',
         'vendor/lib64/egl/libGLES_mali.so',
